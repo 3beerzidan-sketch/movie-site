@@ -16,10 +16,12 @@ function App() {
     .filter((genre, index, all) => all.indexOf(genre) === index);
 
   let shownMovies = movies;
-  if (onlyAvailable) {
+  if (onlyAvailable)
+     {
     shownMovies = shownMovies.filter(movie => movie.available);
   }
-  if (selectedGenre !== "all") {
+  if (selectedGenre !== "all") 
+    {
     shownMovies = shownMovies.filter(movie => movie.genre === selectedGenre);
   }
 
@@ -33,7 +35,8 @@ function App() {
     setVisibleCount(visibleCount + 4);
   }
 
-  return (
+  return
+   (
     <>
       <Header />
       <main className="page container">
@@ -57,7 +60,8 @@ function App() {
             הכל
           </button>
 
-          {genres.map(genre => (
+          {genres.map(genre => 
+          (
             <button
               key={genre}
               className={selectedGenre === genre ? "filter-btn active" : "filter-btn"}
@@ -74,7 +78,8 @@ function App() {
           movies={visibleMovies}
         />
 
-        {visibleCount < shownMovies.length && (
+        {visibleCount < shownMovies.length && 
+        (
           <div className="more">
             <button onClick={showMore}>הצג עוד</button>
           </div>
@@ -85,4 +90,5 @@ function App() {
   );
 }
 
+export default App;
 
